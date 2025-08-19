@@ -1,0 +1,56 @@
+{% extends "home.html" %}
+
+{% block home %}
+<main class="container mx-auto px-6 py-8">
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">Edit Event</h2>
+        
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            
+            <div>
+                <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700">Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                <span class="text-red-500 text-xs">{{ form.title.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <div>
+                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700">Description</label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                <span class="text-red-500 text-xs">{{ form.description.errors }}</span>
+                {% endif %}
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="{{ form.start_time.id_for_label }}" class="block text-sm font-medium text-gray-700">Start Time</label>
+                    {{ form.start_time }}
+                    {% if form.start_time.errors %}
+                    <span class="text-red-500 text-xs">{{ form.start_time.errors }}</span>
+                    {% endif %}
+                </div>
+                
+                <div>
+                    <label for="{{ form.end_time.id_for_label }}" class="block text-sm font-medium text-gray-700">End Time</label>
+                    {{ form.end_time }}
+                    {% if form.end_time.errors %}
+                    <span class="text-red-500 text-xs">{{ form.end_time.errors }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="flex justify-between pt-4">
+                <a href="{% url 'main' %}" class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300">
+                    Cancel
+                </a>
+                <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                    Update Event
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+{% endblock %}

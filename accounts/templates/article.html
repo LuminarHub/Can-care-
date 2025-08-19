@@ -1,0 +1,366 @@
+{% extends "home.html" %}
+{% block home %}
+{% load static %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+<main class="container mx-auto px-6 py-8">
+    <h1 class="text-3xl font-bold text-center mb-8 text-indigo-800">Cancer Information Articles</h1>
+    
+    <div class="grid md:grid-cols-2 gap-8">
+        <!-- Lung Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-lungs mr-2"></i> Lung Cancer
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/lung.jpg' %}" alt="Lung Cancer Illustration" class=" h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Lung Cancer</h3>
+                <p class="text-gray-700 mb-4">
+                    Lung cancer is one of the most common cancers worldwide, characterized by uncontrolled cell growth in tissues of the lung. Common types include adenocarcinoma and squamous cell carcinoma. Early detection is crucial for effective treatment and improved survival rates.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Tobacco smoking (responsible for 85% of cases)</li>
+                        <li>Exposure to radon gas</li>
+                        <li>Exposure to asbestos and other carcinogens</li>
+                        <li>Air pollution</li>
+                        <li>Family history of lung cancer</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Persistent cough</li>
+                        <li>Chest pain</li>
+                        <li>Shortness of breath</li>
+                        <li>Hoarseness</li>
+                        <li>Bloody sputum (hemoptysis)</li>
+                        <li>Weight loss and fatigue</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+        
+        <!-- Kidney Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-kidneys mr-2"></i> Kidney Cancer
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/kidney.jpg' %}" alt="Kidney Cancer Illustration" class=" h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Kidney Cancer</h3>
+                <p class="text-gray-700 mb-4">
+                    Kidney cancer, also known as renal cancer, forms in the tissues of the kidneys. Our analysis can detect various kidney conditions including cysts, tumors, and stones. Renal cell carcinoma is the most common type of kidney cancer in adults.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Smoking</li>
+                        <li>Obesity</li>
+                        <li>Hypertension (high blood pressure)</li>
+                        <li>Family history of kidney cancer</li>
+                        <li>Chronic kidney disease</li>
+                        <li>Certain genetic conditions</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Blood in urine (hematuria)</li>
+                        <li>Persistent pain in the side or back</li>
+                        <li>Loss of appetite</li>
+                        <li>Unexplained weight loss</li>
+                        <li>Fatigue</li>
+                        <li>Fever that comes and goes</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+        
+        <!-- Brain Tumor -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-brain mr-2"></i> Brain Tumor
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/brain.jpg' %}" alt="Brain Tumor Illustration" class="h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Brain Tumors</h3>
+                <p class="text-gray-700 mb-4">
+                    Brain tumors are masses or growths of abnormal cells in the brain. Several types exist including gliomas, meningiomas, and pituitary tumors. Early detection and accurate classification are essential for proper treatment.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Exposure to ionizing radiation</li>
+                        <li>Family history of brain tumors</li>
+                        <li>Certain genetic syndromes</li>
+                        <li>Age (risk increases with age)</li>
+                        <li>Immune system disorders</li>
+                        <li>Previous cancer diagnosis</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Headaches that worsen in the morning</li>
+                        <li>Seizures</li>
+                        <li>Difficulty with balance or coordination</li>
+                        <li>Changes in speech, vision, or hearing</li>
+                        <li>Confusion and memory problems</li>
+                        <li>Nausea and vomiting</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+        
+        <!-- Skin Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-procedures mr-2"></i> Skin Cancer
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/skin.webp' %}" alt="Skin Cancer Illustration" class="w-full h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Skin Cancer</h3>
+                <p class="text-gray-700 mb-4">
+                    Skin cancer is the abnormal growth of skin cells, most often developing on skin exposed to the sun. It can be classified as benign or malignant, with early detection significantly improving treatment outcomes.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>UV radiation exposure (sun or tanning beds)</li>
+                        <li>Fair skin that burns easily</li>
+                        <li>History of sunburns</li>
+                        <li>Excessive sun exposure</li>
+                        <li>Family history of skin cancer</li>
+                        <li>Weakened immune system</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>New growth or sore that doesn't heal</li>
+                        <li>Changes in existing moles (size, shape, color)</li>
+                        <li>Asymmetrical moles</li>
+                        <li>Moles with irregular borders</li>
+                        <li>Moles with varied colors</li>
+                        <li>Moles larger than 6mm (pencil eraser)</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+        
+        <!-- Breast Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-venus mr-2"></i> Breast Cancer
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/breast.webp' %}" alt="Breast Cancer Illustration" class="h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Breast Cancer</h3>
+                <p class="text-gray-700 mb-4">
+                    Breast cancer occurs when cells in the breast grow out of control. Tumors can be benign (non-cancerous) or malignant (cancerous). Regular screening allows for early detection when treatment is most effective.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Being female (though men can develop it too)</li>
+                        <li>Increasing age</li>
+                        <li>Family history of breast cancer</li>
+                        <li>Genetic mutations (BRCA1 and BRCA2)</li>
+                        <li>Previous radiation exposure</li>
+                        <li>Hormone replacement therapy</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>New lump in the breast or underarm</li>
+                        <li>Thickening or swelling of part of the breast</li>
+                        <li>Irritation or dimpling of breast skin</li>
+                        <li>Redness or flaky skin in the nipple area</li>
+                        <li>Nipple discharge other than breast milk</li>
+                        <li>Any change in the size or shape of the breast</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+        
+        <!-- Oral Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-tooth mr-2"></i> Oral Cancer
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/oral.jpeg' %}" alt="Oral Cancer Illustration" class=" h-48 object-cover rounded mb-4">
+                <h3 class="text-lg font-semibold mb-2">Understanding Oral Cancer</h3>
+                <p class="text-gray-700 mb-4">
+                    Oral cancer includes cancers of the lips, tongue, cheeks, floor of the mouth, hard and soft palate, sinuses, and pharynx. Regular dental check-ups can aid in early detection.
+                </p>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Key Risk Factors:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Tobacco use (smoking and smokeless)</li>
+                        <li>Excessive alcohol consumption</li>
+                        <li>HPV infection</li>
+                        <li>Excessive sun exposure to the lips</li>
+                        <li>Age (most cases occur after age 40)</li>
+                        <li>Poor nutrition</li>
+                    </ul>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Common Symptoms:</h4>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Persistent mouth sores that don't heal</li>
+                        <li>Persistent mouth pain</li>
+                        <li>A lump or thickening in the cheek</li>
+                        <li>White or red patches on the gums, tongue, or mouth lining</li>
+                        <li>Sore throat or feeling that something is caught in the throat</li>
+                        <li>Difficulty chewing, swallowing, or moving the jaw or tongue</li>
+                    </ul>
+                </div>
+                <button class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 mt-4">
+                    Read Full Article
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+        <h2 class="text-xl font-bold mb-4 text-indigo-800">Prevention Tips for All Cancers</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-ban text-red-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Avoid Tobacco</h3>
+                </div>
+                <p class="text-gray-700">Using any type of tobacco puts you on a collision course with cancer. Quitting is one of the best health decisions you can make.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-heartbeat text-red-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Healthy Diet</h3>
+                </div>
+                <p class="text-gray-700">Eat plenty of fruits and vegetables, limit processed foods, red meats and maintain a healthy weight.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-running text-green-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Regular Exercise</h3>
+                </div>
+                <p class="text-gray-700">Physical activity has been linked to a reduced risk of several cancers. Aim for at least 30 minutes of exercise most days.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-user-md text-blue-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Regular Screenings</h3>
+                </div>
+                <p class="text-gray-700">Regular self-exams and screenings for various types of cancers can increase your chances of discovering cancer early.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-sun text-yellow-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Sun Protection</h3>
+                </div>
+                <p class="text-gray-700">Avoid midday sun, wear protective clothing, use sunscreen and avoid tanning beds to reduce skin cancer risk.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-syringe text-purple-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Vaccinations</h3>
+                </div>
+                <p class="text-gray-700">Some viral infections can lead to cancer. Hepatitis B and HPV vaccines can reduce cancer risk.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+        <h2 class="text-xl font-bold mb-4 text-indigo-800">Our AI-Powered Cancer Detection Models</h2>
+        <p class="text-gray-700 mb-4">Our platform uses advanced deep learning models to analyze medical images and assist in cancer detection. Our current models include:</p>
+        
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-brain text-purple-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Brain Tumor Classifier</h3>
+                </div>
+                <p class="text-gray-700">Detects and classifies brain tumors into categories: glioma, meningioma, pituitary, or no tumor.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-kidneys text-red-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Kidney Condition Analyzer</h3>
+                </div>
+                <p class="text-gray-700">Identifies kidney conditions including cysts, tumors, stones, and normal tissue from medical imaging.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-lungs text-blue-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Lung Cancer Detector</h3>
+                </div>
+                <p class="text-gray-700">Analyzes lung scans to detect adenocarcinoma, squamous cell carcinoma, and benign conditions.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-procedures text-orange-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Skin Cancer Classifier</h3>
+                </div>
+                <p class="text-gray-700">Examines skin lesion images to determine if they are benign or malignant.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-venus text-pink-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Breast Cancer Analyzer</h3>
+                </div>
+                <p class="text-gray-700">Processes mammogram images to identify benign tumors, malignant tumors, or normal tissue.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-stethoscope text-green-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Coming Soon</h3>
+                </div>
+                <p class="text-gray-700">We're continuously developing new models to expand our cancer detection capabilities.</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

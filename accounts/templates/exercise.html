@@ -1,0 +1,394 @@
+{% extends "home.html" %}
+{% block home %}
+{% load static %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+<main class="container mx-auto px-6 py-8">
+    <h1 class="text-3xl font-bold text-center mb-8 text-indigo-800">Exercise Recommendations for Cancer Patients</h1>
+    
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <div class="flex items-center mb-4">
+            <i class="fas fa-exclamation-circle text-yellow-500 text-2xl mr-3"></i>
+            <h2 class="text-xl font-bold text-indigo-800">Important Disclaimer</h2>
+        </div>
+        <p class="text-gray-700 mb-2">Always consult with your healthcare provider before beginning any exercise program. These recommendations are general guidelines and should be tailored to your specific condition, treatment plan, and current health status.</p>
+        <p class="text-gray-700">Some treatments may affect your ability to perform certain exercises. Your oncologist or physical therapist can help create a personalized exercise plan that's safe and effective for you.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-heartbeat mr-2"></i> Benefits of Exercise During Cancer Treatment
+                </h2>
+            </div>
+            <div class="p-6">
+                <img src="{% static 'images/cancerexercise.png' %}" alt="Benefits of Exercise" class=" h-66 object-cover rounded mb-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-battery-full text-green-500 mr-2"></i>
+                            <h3 class="font-semibold">Reduced Fatigue</h3>
+                        </div>
+                        <p class="text-gray-700">Regular exercise can help combat cancer-related fatigue and improve energy levels.</p>
+                    </div>
+                    
+                    <div class="border rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-brain text-blue-500 mr-2"></i>
+                            <h3 class="font-semibold">Improved Mood</h3>
+                        </div>
+                        <p class="text-gray-700">Physical activity releases endorphins that can help reduce anxiety and depression.</p>
+                    </div>
+                    
+                    <div class="border rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-heart text-red-500 mr-2"></i>
+                            <h3 class="font-semibold">Better Heart Health</h3>
+                        </div>
+                        <p class="text-gray-700">Exercise strengthens your cardiovascular system and can offset some treatment side effects.</p>
+                    </div>
+                    
+                    <div class="border rounded-lg p-4">
+                        <div class="flex items-center mb-2">
+                            <i class="fas fa-bone text-yellow-500 mr-2"></i>
+                            <h3 class="font-semibold">Maintained Muscle</h3>
+                        </div>
+                        <p class="text-gray-700">Physical activity helps preserve muscle mass that might otherwise be lost during treatment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-clipboard-list mr-2"></i> Exercise Guidelines
+                </h2>
+            </div>
+            <div class="p-6">
+                <h3 class="text-lg font-semibold mb-4">General Recommendations</h3>
+                
+                <div class="mb-6">
+                    <h4 class="font-medium text-indigo-700 mb-2">Aerobic Exercise</h4>
+                    <ul class="list-disc pl-5 text-gray-700 mb-2">
+                        <li>Aim for 150 minutes of moderate activity per week</li>
+                        <li>Break it into shorter 10-15 minute sessions if needed</li>
+                        <li>Start slowly and gradually increase intensity</li>
+                    </ul>
+                    <p class="text-gray-600 italic text-sm">Examples: Walking, swimming, cycling, dancing</p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="font-medium text-indigo-700 mb-2">Strength Training</h4>
+                    <ul class="list-disc pl-5 text-gray-700 mb-2">
+                        <li>2-3 sessions per week (non-consecutive days)</li>
+                        <li>Focus on major muscle groups</li>
+                        <li>Use light weights or resistance bands</li>
+                    </ul>
+                    <p class="text-gray-600 italic text-sm">Examples: Light dumbbells, resistance bands, body weight exercises</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h4 class="font-medium text-indigo-700 mb-2">Flexibility & Balance</h4>
+                    <ul class="list-disc pl-5 text-gray-700 mb-2">
+                        <li>Gentle stretching daily</li>
+                        <li>Hold stretches for 15-30 seconds</li>
+                        <li>Include balance exercises 2-3 times per week</li>
+                    </ul>
+                    <p class="text-gray-600 italic text-sm">Examples: Gentle yoga, tai chi, simple stretches</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <h2 class="text-2xl font-bold mb-6 text-indigo-800">Specific Exercises by Cancer Type</h2>
+    
+    <div class="grid md:grid-cols-2 gap-8">
+        <!-- Brain Tumor -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-brain mr-2"></i> Brain Tumor Exercise Recommendations
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="font-medium text-indigo-700 mb-2">Balance & Coordination Exercises</h3>
+                    <p class="text-gray-700 mb-4">These exercises can help with common side effects of brain tumors and their treatments.</p>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                        <h4 class="font-medium mb-1">Seated Balance Exercise</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Sit on a stable chair with feet flat on the floor</li>
+                            <li>Slowly lift one foot off the ground and hold for 5 seconds</li>
+                            <li>Return foot to floor and repeat with other foot</li>
+                            <li>Progress to extending leg while foot is lifted</li>
+                            <li>Repeat 5-10 times per side</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4">
+                        <h4 class="font-medium mb-1">Hand-Eye Coordination</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Sit comfortably with good posture</li>
+                            <li>Toss a soft ball from one hand to the other</li>
+                            <li>Start close together and gradually move hands further apart</li>
+                            <li>Try tossing at different heights</li>
+                            <li>Practice for 5 minutes daily</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3 class="font-medium text-indigo-700 mb-2">Recommended Activities</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Gentle walking with supervision if balance is affected</li>
+                        <li>Seated exercises when standing is difficult</li>
+                        <li>Tai chi for balance and mindfulness</li>
+                        <li>Light resistance training with proper supervision</li>
+                        <li>Memory games combined with gentle movement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lung Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-lungs mr-2"></i> Lung Cancer Exercise Recommendations
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="font-medium text-indigo-700 mb-2">Breathing Exercises</h3>
+                    <p class="text-gray-700 mb-4">Breathing exercises can help maintain and improve lung function during and after treatment.</p>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                        <h4 class="font-medium mb-1">Diaphragmatic Breathing</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Lie on your back with knees bent</li>
+                            <li>Place one hand on your chest and one on your abdomen</li>
+                            <li>Breathe in slowly through your nose, feeling your abdomen rise</li>
+                            <li>Exhale slowly through pursed lips</li>
+                            <li>Repeat 5-10 times, several times daily</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4">
+                        <h4 class="font-medium mb-1">Pursed Lip Breathing</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Inhale slowly through your nose for 2 counts</li>
+                            <li>Purse your lips as if blowing through a straw</li>
+                            <li>Exhale slowly and gently through pursed lips for 4 counts</li>
+                            <li>Repeat 5-10 times, several times daily</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3 class="font-medium text-indigo-700 mb-2">Recommended Activities</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Walking (start with 5-10 minutes and gradually increase)</li>
+                        <li>Stationary cycling at low intensity</li>
+                        <li>Light resistance training for upper body strength</li>
+                        <li>Gentle yoga with focus on breathing</li>
+                        <li>Water exercises (if approved by your doctor)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kidney Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-kidneys mr-2"></i> Kidney Cancer Exercise Recommendations
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="font-medium text-indigo-700 mb-2">Core Strengthening</h3>
+                    <p class="text-gray-700 mb-4">Gentle core exercises can help support the area surrounding the kidneys, especially after surgery.</p>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                        <h4 class="font-medium mb-1">Modified Plank</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Start on hands and knees</li>
+                            <li>Extend one leg at a time behind you</li>
+                            <li>Hold for 10-15 seconds</li>
+                            <li>Return to starting position</li>
+                            <li>Repeat 3-5 times</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4">
+                        <h4 class="font-medium mb-1">Gentle Bridge</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Lie on your back with knees bent, feet flat on floor</li>
+                            <li>Slowly lift hips off the ground</li>
+                            <li>Hold for 5 seconds</li>
+                            <li>Lower gently</li>
+                            <li>Repeat 5-10 times</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3 class="font-medium text-indigo-700 mb-2">Recommended Activities</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Walking on flat surfaces</li>
+                        <li>Swimming (after surgical wounds have healed completely)</li>
+                        <li>Recumbent bicycle for cardiovascular fitness</li>
+                        <li>Light resistance training (avoiding heavy lifting, especially after surgery)</li>
+                        <li>Gentle stretching to improve flexibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Skin Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-allergies mr-2"></i> Skin Cancer Exercise Recommendations
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="font-medium text-indigo-700 mb-2">Safe Outdoor Exercise</h3>
+                    <p class="text-gray-700 mb-4">Maintaining physical activity while protecting skin from further sun damage is essential.</p>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                        <h4 class="font-medium mb-1">Sun Protection Strategies</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Exercise early morning or evening to avoid peak UV hours</li>
+                            <li>Wear UPF-rated clothing covering affected areas</li>
+                            <li>Apply broad-spectrum sunscreen 30 minutes before outdoor activity</li>
+                            <li>Reapply sunscreen every 2 hours or after sweating</li>
+                            <li>Wear a wide-brimmed hat and UV-blocking sunglasses</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3 class="font-medium text-indigo-700 mb-2">Recommended Activities</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Indoor swimming (chlorine levels should be checked)</li>
+                        <li>Walking in shaded areas or indoor tracks</li>
+                        <li>Gym-based cardiovascular exercises</li>
+                        <li>Indoor cycling or spin classes</li>
+                        <li>Home-based exercise programs with resistance bands</li>
+                        <li>Yoga or Pilates in indoor settings</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Breast Cancer -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="bg-indigo-600 p-4">
+                <h2 class="text-xl font-bold text-white flex items-center">
+                    <i class="fas fa-ribbon mr-2"></i> Breast Cancer Exercise Recommendations
+                </h2>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <h3 class="font-medium text-indigo-700 mb-2">Upper Body Mobility</h3>
+                    <p class="text-gray-700 mb-4">Gentle exercises can help restore range of motion after surgery and prevent lymphedema.</p>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                        <h4 class="font-medium mb-1">Wall Climbs</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Stand facing a wall with toes about 6 inches from the wall</li>
+                            <li>Place fingertips on the wall at shoulder height</li>
+                            <li>Slowly walk fingers up the wall as high as comfortable</li>
+                            <li>Hold for 5 seconds, then slowly lower</li>
+                            <li>Repeat 5-10 times, several times daily</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="border-l-4 border-indigo-500 pl-4">
+                        <h4 class="font-medium mb-1">Gentle Arm Circles</h4>
+                        <ol class="list-decimal pl-5 text-gray-700">
+                            <li>Stand with feet shoulder-width apart</li>
+                            <li>Extend arms out to sides at shoulder height</li>
+                            <li>Make small, gentle circles with arms</li>
+                            <li>Gradually increase circle size as comfortable</li>
+                            <li>Do 10 forward circles, then 10 backward circles</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h3 class="font-medium text-indigo-700 mb-2">Recommended Activities</h3>
+                    <ul class="list-disc pl-5 text-gray-700">
+                        <li>Walking programs (starting gradually)</li>
+                        <li>Water-based exercises (gentle resistance with reduced impact)</li>
+                        <li>Pilates (modified for post-surgery)</li>
+                        <li>Low-impact aerobics</li>
+                        <li>Progressive strength training (with medical clearance)</li>
+                        <li>Yoga (avoiding poses that put pressure on surgical areas)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="bg-white rounded-lg shadow-md p-6 mt-8">
+        <h2 class="text-xl font-bold mb-4 text-indigo-800">Exercise Safety Tips</h2>
+        <div class="grid md:grid-cols-3 gap-4">
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-thermometer-half text-red-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Monitor Intensity</h3>
+                </div>
+                <p class="text-gray-700">Use the "talk test" - you should be able to carry on a conversation while exercising. If you can't, reduce intensity.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-tint text-blue-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Stay Hydrated</h3>
+                </div>
+                <p class="text-gray-700">Drink water before, during, and after exercise. Some treatments can increase risk of dehydration.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-shield-alt text-green-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Avoid Infection Risk</h3>
+                </div>
+                <p class="text-gray-700">If your immune system is compromised, avoid crowded gyms and pools. Consider exercising at home or outdoors.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-walking text-purple-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Start Slowly</h3>
+                </div>
+                <p class="text-gray-700">Begin with just 5-10 minutes of light activity and gradually increase duration and intensity as tolerated.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-stopwatch text-yellow-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Rest When Needed</h3>
+                </div>
+                <p class="text-gray-700">Listen to your body. Take breaks when needed and don't exercise if you're feeling unwell.</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+                <div class="flex items-center mb-2">
+                    <i class="fas fa-user-friends text-indigo-500 mr-2 text-xl"></i>
+                    <h3 class="font-semibold">Exercise with Support</h3>
+                </div>
+                <p class="text-gray-700">Consider exercising with a friend or family member, especially if you experience dizziness or fatigue.</p>
+            </div>
+        </div>
+    </div>
+    
+</main>
+{% endblock %}

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can Care - Registration</title>
+    <link rel="shortcut icon" type="image/icon" href="{% static 'images/logo.png' %}" style="border-radius: 0.75rem;">  
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%);
+            min-height: 100vh;
+        }
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        .form-container {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .input-field:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+        .password-strength {
+            height: 5px;
+            transition: all 0.3s ease;
+        }
+        .password-tips {
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full bg-white p-8 rounded-xl shadow-2xl form-container" style="width:800px;">
+        <div class="flex justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3182ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+        </div>
+        <h2 class="text-3xl font-bold text-center text-blue-600 mb-2">Create Account</h2>
+        <p class="text-center text-gray-500 mb-6">Join Can Care and start your journey</p>
+        
+        {% if form.errors %}
+        <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <p class="text-red-600 font-medium">Please correct the errors below:</p>
+            <ul class="list-disc list-inside text-sm text-red-600 mt-1">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li>{{ field }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <form id="registrationForm" class="space-y-4" method="post" novalidate>
+            {% csrf_token %}
+            
+            <div>
+                <label for="username" class="block text-gray-700 font-medium mb-2">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Choose a username" 
+                    class="input-field w-full px-4 py-2 border rounded-lg focus:outline-none transition-all duration-200" 
+                    required
+                >
+                <div id="usernameError" class="error-message hidden"></div>
+                <p class="text-xs text-gray-500 mt-1">Username must be 3-20 characters long</p>
+            </div>
+            
+            <div>
+                <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    placeholder="Enter your email address" 
+                    class="input-field w-full px-4 py-2 border rounded-lg focus:outline-none transition-all duration-200" 
+                    required
+                >
+                <div id="emailError" class="error-message hidden"></div>
+            </div>
+            
+            <div>
+                <label for="password1" class="block text-gray-700 font-medium mb-2">Password</label>
+                <input 
+                    type="password" 
+                    id="password1" 
+                    name="password1" 
+                    placeholder="Create a password" 
+                    class="input-field w-full px-4 py-2 border rounded-lg focus:outline-none transition-all duration-200" 
+                    required
+                >
+                <div class="mt-1">
+                    <div class="password-strength w-full bg-gray-200 rounded-full"></div>
+                </div>
+                <div id="password1Error" class="error-message hidden"></div>
+                <div class="password-tips text-gray-500 mt-1">
+                    <p>Password should contain:</p>
+                    <ul class="list-disc list-inside">
+                        <li id="lengthCheck">At least 8 characters</li>
+                        <li id="uppercaseCheck">One uppercase letter</li>
+                        <li id="numberCheck">One number</li>
+                        <li id="specialCheck">One special character</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div>
+                <label for="password2" class="block text-gray-700 font-medium mb-2">Confirm Password</label>
+                <input 
+                    type="password" 
+                    id="password2" 
+                    name="password2" 
+                    placeholder="Confirm your password" 
+                    class="input-field w-full px-4 py-2 border rounded-lg focus:outline-none transition-all duration-200" 
+                    required
+                >
+                <div id="password2Error" class="error-message hidden"></div>
+            </div>
+            
+            <div class="flex items-center mt-4">
+                <input 
+                    type="checkbox" 
+                    id="termsAgreement" 
+                    name="termsAgreement" 
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" 
+                    required
+                >
+                <label for="termsAgreement" class="ml-2 block text-sm text-gray-700">
+                    I agree to the <a href="#" class="text-blue-600 hover:underline">Terms of Service</a> and <a href="#" class="text-blue-600 hover:underline">Privacy Policy</a>
+                </label>
+                <div id="termsError" class="error-message hidden"></div>
+            </div>
+            
+            <button 
+                type="submit" 
+                class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 mt-4"
+            >
+                Create Account
+            </button>
+            
+            <div class="text-center pt-2">
+                <p class="text-sm text-gray-600">
+                    Already have an account? 
+                    <a href="{% url 'login' %}" class="font-medium text-blue-600 hover:text-blue-800">Sign in</a>
+                </p>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registrationForm = document.getElementById('registrationForm');
+            const usernameInput = document.getElementById('username');
+            const emailInput = document.getElementById('email');
+            const password1Input = document.getElementById('password1');
+            const password2Input = document.getElementById('password2');
+            const termsCheckbox = document.getElementById('termsAgreement');
+            const passwordStrength = document.querySelector('.password-strength');
+            
+            // Password check elements
+            const lengthCheck = document.getElementById('lengthCheck');
+            const uppercaseCheck = document.getElementById('uppercaseCheck');
+            const numberCheck = document.getElementById('numberCheck');
+            const specialCheck = document.getElementById('specialCheck');
+            
+            // Error elements
+            const usernameError = document.getElementById('usernameError');
+            const emailError = document.getElementById('emailError');
+            const password1Error = document.getElementById('password1Error');
+            const password2Error = document.getElementById('password2Error');
+            const termsError = document.getElementById('termsError');
+            
+            // Email validation
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            // Password strength check
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                let feedback = [];
+                
+                // Check length
+                if (password.length >= 8) {
+                    strength += 25;
+                    lengthCheck.classList.add('text-green-500');
+                } else {
+                    lengthCheck.classList.remove('text-green-500');
+                }
+                
+                // Check for uppercase
+                if (/[A-Z]/.test(password)) {
+                    strength += 25;
+                    uppercaseCheck.classList.add('text-green-500');
+                } else {
+                    uppercaseCheck.classList.remove('text-green-500');
+                }
+                
+                // Check for numbers
+                if (/[0-9]/.test(password)) {
+                    strength += 25;
+                    numberCheck.classList.add('text-green-500');
+                } else {
+                    numberCheck.classList.remove('text-green-500');
+                }
+                
+                // Check for special characters
+                if (/[^A-Za-z0-9]/.test(password)) {
+                    strength += 25;
+                    specialCheck.classList.add('text-green-500');
+                } else {
+                    specialCheck.classList.remove('text-green-500');
+                }
+                
+                // Set strength bar color
+                if (strength < 25) {
+                    passwordStrength.style.width = strength + '%';
+                    passwordStrength.style.backgroundColor = '#f56565'; // red
+                } else if (strength < 50) {
+                    passwordStrength.style.width = strength + '%';
+                    passwordStrength.style.backgroundColor = '#ed8936'; // orange
+                } else if (strength < 75) {
+                    passwordStrength.style.width = strength + '%';
+                    passwordStrength.style.backgroundColor = '#ecc94b'; // yellow
+                } else {
+                    passwordStrength.style.width = strength + '%';
+                    passwordStrength.style.backgroundColor = '#48bb78'; // green
+                }
+                
+                return strength;
+            }
+            
+            // Password input event
+            password1Input.addEventListener('input', function() {
+                checkPasswordStrength(password1Input.value);
+                
+                // Check if passwords match when both are filled
+                if (password2Input.value) {
+                    if (password1Input.value !== password2Input.value) {
+                        password2Error.textContent = 'Passwords do not match';
+                        password2Error.classList.remove('hidden');
+                        password2Input.classList.add('border-red-500');
+                    } else {
+                        password2Error.classList.add('hidden');
+                        password2Input.classList.remove('border-red-500');
+                        password2Input.classList.add('border-green-500');
+                    }
+                }
+            });
+            
+            // Confirm password input event
+            password2Input.addEventListener('input', function() {
+                if (password1Input.value !== password2Input.value) {
+                    password2Error.textContent = 'Passwords do not match';
+                    password2Error.classList.remove('hidden');
+                    password2Input.classList.add('border-red-500');
+                    password2Input.classList.remove('border-green-500');
+                } else {
+                    password2Error.classList.add('hidden');
+                    password2Input.classList.remove('border-red-500');
+                    password2Input.classList.add('border-green-500');
+                }
+            });
+            
+            // Username input event
+            usernameInput.addEventListener('input', function() {
+                if (usernameInput.value.length < 3 || usernameInput.value.length > 20) {
+                    usernameInput.classList.remove('border-green-500');
+                } else {
+                    usernameInput.classList.add('border-green-500');
+                    usernameError.classList.add('hidden');
+                }
+            });
+            
+            // Email input event
+            emailInput.addEventListener('input', function() {
+                if (isValidEmail(emailInput.value)) {
+                    emailInput.classList.add('border-green-500');
+                    emailError.classList.add('hidden');
+                } else {
+                    emailInput.classList.remove('border-green-500');
+                }
+            });
+            
+            // Form submission validation
+            registrationForm.addEventListener('submit', function(event) {
+                let isValid = true;
+                
+                // Reset all error messages
+                usernameError.classList.add('hidden');
+                emailError.classList.add('hidden');
+                password1Error.classList.add('hidden');
+                password2Error.classList.add('hidden');
+                termsError.classList.add('hidden');
+                
+                // Validate username
+                if (!usernameInput.value.trim()) {
+                    usernameError.textContent = 'Username is required';
+                    usernameError.classList.remove('hidden');
+                    usernameInput.classList.add('border-red-500');
+                    isValid = false;
+                } else if (usernameInput.value.length < 3 || usernameInput.value.length > 20) {
+                    usernameError.textContent = 'Username must be between 3 and 20 characters';
+                    usernameError.classList.remove('hidden');
+                    usernameInput.classList.add('border-red-500');
+                    isValid = false;
+                }
+                
+                // Validate email
+                if (!emailInput.value.trim()) {
+                    emailError.textContent = 'Email is required';
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-red-500');
+                    isValid = false;
+                } else if (!isValidEmail(emailInput.value)) {
+                    emailError.textContent = 'Please enter a valid email address';
+                    emailError.classList.remove('hidden');
+                    emailInput.classList.add('border-red-500');
+                    isValid = false;
+                }
+                
+                // Validate password
+                if (!password1Input.value) {
+                    password1Error.textContent = 'Password is required';
+                    password1Error.classList.remove('hidden');
+                    password1Input.classList.add('border-red-500');
+                    isValid = false;
+                } else if (password1Input.value.length < 8) {
+                    password1Error.textContent = 'Password must be at least 8 characters';
+                    password1Error.classList.remove('hidden');
+                    password1Input.classList.add('border-red-500');
+                    isValid = false;
+                } else if (!/[A-Z]/.test(password1Input.value)) {
+                    password1Error.textContent = 'Password must contain at least one uppercase letter';
+                    password1Error.classList.remove('hidden');
+                    password1Input.classList.add('border-red-500');
+                    isValid = false;
+                } else if (!/[0-9]/.test(password1Input.value)) {
+                    password1Error.textContent = 'Password must contain at least one number';
+                    password1Error.classList.remove('hidden');
+                    password1Input.classList.add('border-red-500');
+                    isValid = false;
+                } else if (!/[^A-Za-z0-9]/.test(password1Input.value)) {
+                    password1Error.textContent = 'Password must contain at least one special character';
+                    password1Error.classList.remove('hidden');
+                    password1Input.classList.add('border-red-500');
+                    isValid = false;
+                }
+                
+                // Validate password confirmation
+                if (!password2Input.value) {
+                    password2Error.textContent = 'Please confirm your password';
+                    password2Error.classList.remove('hidden');
+                    password2Input.classList.add('border-red-500');
+                    isValid = false;
+                } else if (password1Input.value !== password2Input.value) {
+                    password2Error.textContent = 'Passwords do not match';
+                    password2Error.classList.remove('hidden');
+                    password2Input.classList.add('border-red-500');
+                    isValid = false;
+                }
+                
+                // Validate terms agreement
+                if (!termsCheckbox.checked) {
+                    termsError.textContent = 'You must agree to the Terms of Service';
+                    termsError.classList.remove('hidden');
+                    isValid = false;
+                }
+                
+                if (!isValid) {
+                    event.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
